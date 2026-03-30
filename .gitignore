@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual Environment — never push this!
+venv/
+env/
+.env/
+ENV/
+
+# Database — contains your personal data
+*.db
+*.sqlite3
+todo.db
+
+# Environment variables
+.env
+.flaskenv
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp

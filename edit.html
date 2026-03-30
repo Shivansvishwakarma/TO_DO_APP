@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task — TaskFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="noise"></div>
+<div class="container">
+
+    <header>
+        <div class="logo">✦ TaskFlow</div>
+        <p class="tagline">Edit your task.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card add-card">
+        <h2>Edit Task</h2>
+        <form action="/edit/{{ task.id }}" method="POST">
+            <div class="form-group">
+                <input type="text" name="title" value="{{ task.title }}" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <textarea name="description" rows="3">{{ task.description or '' }}</textarea>
+            </div>
+            <div style="display:flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="/" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

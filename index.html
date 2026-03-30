@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — To-Do App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="container">
+
+    <header>
+        <div class="logo">✦ TaskFlow</div>
+        <p class="tagline">Stay on top of everything.</p>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <span class="stat-num">{{ total }}</span>
+            <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card green">
+            <span class="stat-num">{{ completed }}</span>
+            <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-card orange">
+            <span class="stat-num">{{ pending }}</span>
+            <span class="stat-label">Pending</span>
+        </div>
+    </div>
+
+    <!-- Add Task Form -->
+    <div class="card add-card">
+        <h2>Add New Task</h2>
+        <form action="/add" method="POST">
+            <div class="form-group">
+                <input type="text" name="title" placeholder="Task title..." required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <textarea name="description" placeholder="Description (optional)..." rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Add Task</button>
+        </form>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <a href="/?filter=all" class="tab {% if filter_status == 'all' %}active{% endif %}">All</a>
+        <a href="/?filter=pending" class="tab {% if filter_status == 'pending' %}active{% endif %}">Pending</a>
+        <a href="/?filter=completed" class="tab {% if filter_status == 'completed' %}active{% endif %}">Completed</a>
+    </div>
+
+    <!-- Task List -->
+    <div class="task-list">
+        {% if tasks %}
+            {% for task in tasks %}
+            <div class="task-card {% if task.status == 'completed' %}done{% endif %}">
+                <div class="task-left">
+                    <a href="/complete/{{ task.id }}" class="check-btn {% if task.status == 'completed' %}checked{% endif %}">
+                        {% if task.status == 'completed' %}✓{% else %}○{% endif %}
+                    </a>
+                    <div class="task-info">
+                        <span class="task-title">{{ task.title }}</span>
+                        {% if task.description %}
+                        <span class="task-desc">{{ task.description }}</span>
+                        {% endif %}
+                        <span class="task-date">{{ task.created_at[:16] }}</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <a href="/edit/{{ task.id }}" class="action-btn edit-btn">Edit</a>
+                    <a href="/delete/{{ task.id }}" class="action-btn delete-btn" onclick="return confirm('Delete this task?')">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <span>🌿</span>
+                <p>No tasks here. Add one above!</p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
