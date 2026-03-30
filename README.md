@@ -116,6 +116,6 @@ The SQLite database (`todo.db`) is created automatically on first run — no set
 
 ## 👨‍💻 Author
 
-**Your Name**  
+**Shivans Vishwakarma**  
 BTech — Semester 4  
 Parul University
